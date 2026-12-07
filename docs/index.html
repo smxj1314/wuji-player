@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>无极播放器 WujiPlayer — 四端纯原生本地影音、杜比兼容与高保真音乐播放器</title>
+  <meta name="description" content="无极播放器（WujiPlayer）面向 Android、iOS/iPadOS、macOS 与 Windows 纯原生构建：多内核视频播放与杜比视界 SDR 映射、Anime4K 实时画质增强、端侧 Whisper AI 字幕助手、10 段均衡器与黑胶高保真音乐库、自研四端音频标签写回，以及 NAS/私有云与 Wi-Fi 快传。" />
+  <meta property="og:title" content="无极播放器 WujiPlayer — 四端纯原生本地影音与高保真音乐播放器" />
+  <meta property="og:description" content="Android / iOS / macOS / Windows 纯原生多内核播放器。支持杜比视界自适应映射、Anime4K 画质增强、端侧 Whisper AI 字幕、无损黑胶音乐库、跨平台标签写回与 NAS 私有云。" />
+  <meta property="og:image" content="images/feature-banner.png" />
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip">跳至正文内容</a>
+
+  <header class="site-header">
+    <div class="wrap nav-shell">
+      <a class="brand-lockup" href="#top" aria-label="WujiPlayer Home">
+        <img class="brand-icon" id="header-brand-icon" src="images/logo.png" width="38" height="38" alt="无极播放器图标" />
+        <span class="brand-titles">
+          <strong class="brand-cn" data-i18n="brand.name">无极播放器</strong>
+          <span class="brand-en">WujiPlayer</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="主导航">
+        <a href="#platforms" data-i18n="nav.platforms">四端架构</a>
+        <a href="#cinema" data-i18n="nav.cinema">影音内核</a>
+        <a href="#music" data-i18n="nav.music">高保真音乐</a>
+        <a href="#subtitles" data-i18n="nav.subtitles">AI 字幕</a>
+        <a href="#sources" data-i18n="nav.sources">NAS 与快传</a>
+        <a href="#gallery" data-i18n="nav.gallery">真实界面</a>
+        <a href="#faq" data-i18n="nav.faq">边界与说明</a>
+      </nav>
+
+      <div class="nav-controls">
+        <button class="ctrl-btn" id="lang-toggle" type="button" aria-label="切换语言">EN</button>
+        <button class="ctrl-btn" id="theme-toggle" type="button" aria-label="切换深浅色主题">
+          <span id="theme-glyph" aria-hidden="true">☀</span>
+        </button>
+        <a class="repo-btn" href="https://github.com/smxj1314/wuji-player" target="_blank" rel="noopener">GitHub</a>
+        <button class="ctrl-btn mobile-toggle" id="mobile-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="展开导航菜单">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO: Editorial Left + Interactive Dual-Stage Console Right -->
+    <section id="top" class="hero-section">
+      <div class="wrap hero-grid">
+        <div class="hero-editorial">
+          <div class="status-strip">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.status">Android · iOS / iPadOS · macOS · Windows 纯原生四端协同</span>
+          </div>
+
+          <h1 class="hero-headline" data-i18n="hero.title">一套原生内核，<br />四端影院与无损声场。</h1>
+
+          <p class="hero-lead" data-i18n="hero.subtitle">
+            无极播放器（WujiPlayer）告别 Electron 与 WebView 套壳，在四大平台均以系统原生框架构建。融合多套播放引擎与杜比视界 SDR 色彩映射、Anime4K 实时画质增强、端侧 Whisper 语音字幕、10 段参量均衡器黑胶音乐库、自研音频标签写回，以及 NAS / 私有云与令牌保护 Wi-Fi 快传。
+          </p>
+
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="#platforms" data-i18n="hero.ctaPrimary">查看四端原生规格</a>
+            <a class="btn btn-secondary" href="https://github.com/smxj1314/wuji-player" target="_blank" rel="noopener" data-i18n="hero.ctaRepo">访问 GitHub 仓库</a>
+            <a class="btn btn-ghost" href="#gallery" data-i18n="hero.ctaGallery">浏览真实界面</a>
+          </div>
+
+          <dl class="hero-telemetry">
+            <div>
+              <dt data-i18n="hero.metric1.label">原生四端覆盖</dt>
+              <dd data-i18n="hero.metric1.val">Compose / SwiftUI / AppKit / WPF</dd>
+            </div>
+            <div>
+              <dt data-i18n="hero.metric2.label">多引擎协同</dt>
+              <dd data-i18n="hero.metric2.val">EXO / AVPlayer / MF + libVLC + libmpv</dd>
+            </div>
+            <div>
+              <dt data-i18n="hero.metric3.label">隐私优先</dt>
+              <dd data-i18n="hero.metric3.val">本地解码 · 本地 Whisper · 云端按需开启</dd>
+            </div>
+          </dl>
+
+          <p class="honest-release-note" data-i18n="hero.releaseNote">
+            当前处于公开开发与多端真机验证阶段，正式签名安装包将于版本发布后在 GitHub Releases 提供并附 SHA-256 校验；页面中不提供来源不明的 Debug 或未签名安装包。
+          </p>
+        </div>
+
+        <!-- THE CENTERPIECE: Interactive Cinema & Hi-Fi Dual-Stage Deck -->
+        <aside class="stage-deck" aria-label="交互式双境控制台">
+          <div class="stage-topbar">
+            <div class="stage-mode-switch" role="tablist" aria-label="切换影院模式或高保真音乐模式">
+              <button class="mode-tab is-active" id="tab-cinema" role="tab" aria-selected="true" aria-controls="panel-cinema" type="button" data-stage-mode="cinema" data-i18n="stage.tabCinema">影院内核模拟</button>
+              <button class="mode-tab" id="tab-hifi" role="tab" aria-selected="false" aria-controls="panel-hifi" type="button" data-stage-mode="hifi" data-i18n="stage.tabHifi">黑胶 Hi-Fi 声场</button>
+            </div>
+            <div class="stage-icon-pill" title="四端支持影音与纯音乐双模式动态图标">
+              <button class="dual-icon-btn is-active" type="button" data-app-icon="video" aria-label="切换到影音主图标">
+                <img src="images/logo.png" width="22" height="22" alt="影音主图标" />
+              </button>
+              <button class="dual-icon-btn" type="button" data-app-icon="music" aria-label="切换到纯音乐专属图标">
+                <img src="images/logo-music.png" width="22" height="22" alt="纯音乐图标" />
+              </button>
+            </div>
+          </div>
+
+          <!-- Cinema Panel -->
+          <div class="stage-panel is-active" id="panel-cinema" role="tabpanel" aria-labelledby="tab-cinema">
+            <div class="cinema-viewport" id="cinema-viewport" data-aspect="fit" data-quality="smart" data-dolby="sdr-map">
+              <div class="cinema-frame" id="cinema-frame">
+                <svg class="cinema-scene" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#0b1630" />
+                      <stop offset="52%" stop-color="#193356" />
+                      <stop offset="100%" stop-color="#43384a" />
+                    </linearGradient>
+                    <radialGradient id="moonGlow" cx="74%" cy="32%" r="36%">
+                      <stop offset="0%" stop-color="#f7e7c7" stop-opacity="0.92" />
+                      <stop offset="35%" stop-color="#f0c888" stop-opacity="0.34" />
+                      <stop offset="100%" stop-color="#193356" stop-opacity="0" />
+                    </radialGradient>
+                    <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#122842" />
+                      <stop offset="100%" stop-color="#07101f" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="640" height="360" fill="url(#skyGrad)" />
+                  <rect width="640" height="250" fill="url(#moonGlow)" />
+                  <circle cx="474" cy="112" r="24" fill="#fbf0d9" opacity="0.94" />
+                  <path d="M0 232 L92 178 L186 212 L292 152 L396 206 L508 164 L640 218 L640 250 L0 250 Z" fill="#101f36" opacity="0.88" />
+                  <path d="M0 246 L142 198 L254 228 L374 184 L518 222 L640 194 L640 256 L0 256 Z" fill="#0b1628" />
+                  <rect y="250" width="640" height="110" fill="url(#seaGrad)" />
+                  <g fill="#f6dfb2" opacity="0.45">
+                    <rect x="444" y="264" width="64" height="3" rx="1.5" />
+                    <rect x="430" y="276" width="90" height="3" rx="1.5" />
+                    <rect x="454" y="288" width="46" height="2.5" rx="1.2" />
+                    <rect x="442" y="302" width="68" height="2" rx="1" />
+                  </g>
+                  <g stroke="#38d6ee" stroke-width="1.2" opacity="0.32" fill="none">
+                    <path d="M24 252 Q160 246 310 252 T616 250" />
+                    <path d="M54 274 Q200 268 350 274 T590 272" />
+                  </g>
+                </svg>
+
+                <div class="cinema-hud-top">
+                  <span class="hud-badge hud-engine" id="cinema-engine-badge">libmpv · GPU</span>
+                  <span class="hud-badge hud-color" id="cinema-color-badge">DV P5 → BT.709 SDR</span>
+                  <span class="hud-badge hud-fps">23.976 fps · 120Hz 5:5</span>
+                </div>
+
+                <div class="cinema-sub-top" id="cinema-sub-top">
+                  The harbor lights reflect clearly across the night tide.
+                </div>
+
+                <div class="cinema-sub-bottom" id="cinema-sub-bottom">
+                  <span id="cinema-sub-main">海港的灯火在夜潮之上清晰映出。</span>
+                  <span class="sub-origin-tag" id="cinema-sub-tag">Whisper 本地转写 · 校时 0ms</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="stage-control-groups">
+              <div class="ctrl-group">
+                <span class="ctrl-label" data-i18n="stage.ctrlDolby">杜比片源与引擎路由</span>
+                <div class="chip-row" id="dolby-chips">
+                  <button class="chip" type="button" data-dolby="native" data-i18n="stage.dolbyNative">原生 DV (EXO/AVPlayer)</button>
+                  <button class="chip is-active" type="button" data-dolby="sdr-map" data-i18n="stage.dolbySdr">Profile 5 → SDR 映射 (MPV)</button>
+                  <button class="chip" type="button" data-dolby="compat" data-i18n="stage.dolbyCompat">兼容基础层 (VLC/EXO)</button>
+                </div>
+              </div>
+
+              <div class="ctrl-group">
+                <span class="ctrl-label" data-i18n="stage.ctrlQuality">实时画质增强档位</span>
+                <div class="chip-row" id="quality-chips">
+                  <button class="chip" type="button" data-quality="default" data-i18n="stage.qDefault">默认</button>
+                  <button class="chip is-active" type="button" data-quality="smart" data-i18n="stage.qSmart">智能增强</button>
+                  <button class="chip" type="button" data-quality="sharpen" data-i18n="stage.qSharpen">锐化</button>
+                  <button class="chip" type="button" data-quality="ultra" data-i18n="stage.qUltra">极清去色带</button>
+                  <button class="chip" type="button" data-quality="anime4k" data-i18n="stage.qAnime4k">Anime4K 高清</button>
+                </div>
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-label-row">
+                  <span class="ctrl-label" data-i18n="stage.ctrlAspect">统一 6 模式画面比例</span>
+                  <label class="inline-switch">
+                    <input type="checkbox" id="toggle-bilingual-sub" checked />
+                    <span data-i18n="stage.bilingualSub">顶部双语副字幕</span>
+                  </label>
+                </div>
+                <div class="chip-row" id="aspect-chips">
+                  <button class="chip is-active" type="button" data-aspect="fit" data-i18n="stage.aFit">适应屏幕</button>
+                  <button class="chip" type="button" data-aspect="original" data-i18n="stage.aOriginal">原始尺寸</button>
+                  <button class="chip" type="button" data-aspect="fill" data-i18n="stage.aFill">铺满屏幕</button>
+                  <button class="chip" type="button" data-aspect="zoom" data-i18n="stage.aZoom">裁剪填充</button>
+                  <button class="chip" type="button" data-aspect="16-9">16:9</button>
+                  <button class="chip" type="button" data-aspect="4-3">4:3</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="telemetry-bar" id="cinema-telemetry">
+              <span id="cinema-route-desc">检测到 Profile 5 杜比视界且当前为 SDR 屏幕：自动切入 libmpv + libdovi 动态元数据映射为 BT.709，避免偏绿或过曝。</span>
+            </div>
+          </div>
+
+          <!-- Hi-Fi Vinyl Panel -->
+          <div class="stage-panel" id="panel-hifi" role="tabpanel" aria-labelledby="tab-hifi" hidden>
+            <div class="hifi-stage-top">
+              <div class="turntable-wrap" id="turntable-wrap" data-cover-style="vinyl">
+                <div class="vinyl-platter is-spinning" id="vinyl-platter">
+                  <div class="vinyl-grooves"></div>
+                  <div class="vinyl-label">
+                    <img src="images/logo-music.png" width="64" height="64" alt="唱片中心封面" />
+                  </div>
+                </div>
+                <div class="tonearm" id="tonearm" aria-hidden="true"></div>
+              </div>
+
+              <div class="hifi-track-meta">
+                <div class="hifi-format-line">
+                  <span class="mono-tag">FLAC 96kHz / 24-bit</span>
+                  <span class="mono-tag mono-tag-warm">Shuffle Bag · 预缓存下 3 首</span>
+                </div>
+                <h2 class="hifi-track-title" data-i18n="stage.trackTitle">夜港回响 (Live Studio Master)</h2>
+                <p class="hifi-track-artist" data-i18n="stage.trackArtist">晴日乐队 · 群晖 Audio Station / 本地曲库</p>
+
+                <div class="hifi-lyric-box">
+                  <p class="lyric-zh" id="hifi-lyric-zh">把今晚留给无损声场，潮声在黑胶沟槽里缓缓旋转</p>
+                  <p class="lyric-en" id="hifi-lyric-en">Leave tonight to the lossless stage as the tide turns along the vinyl groove</p>
+                </div>
+
+                <div class="hifi-style-controls">
+                  <div class="chip-row" id="cover-style-chips">
+                    <button class="chip is-active" type="button" data-cover-style="vinyl" data-i18n="stage.coverVinyl">黑胶唱片</button>
+                    <button class="chip" type="button" data-cover-style="turntable" data-i18n="stage.cover3d">3D 唱机</button>
+                    <button class="chip" type="button" data-cover-style="square" data-i18n="stage.coverSquare">方形封面</button>
+                  </div>
+                  <button class="chip chip-play" id="hifi-play-toggle" type="button" aria-pressed="true" data-i18n="stage.pauseSpin">暂停旋转</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="spectrum-wrap">
+              <div class="spectrum-header">
+                <span class="ctrl-label" data-i18n="stage.spectrumLabel">实时 FFT 频谱 &amp; 10 段参量均衡器 (31Hz – 16kHz)</span>
+                <div class="chip-row chip-row-compact" id="spectrum-mode-chips">
+                  <button class="chip is-active" type="button" data-spectrum="bars" data-i18n="stage.spBars">柱状</button>
+                  <button class="chip" type="button" data-spectrum="wave" data-i18n="stage.spWave">波浪</button>
+                  <button class="chip" type="button" data-spectrum="mirror" data-i18n="stage.spMirror">镜像</button>
+                </div>
+              </div>
+              <canvas id="spectrum-canvas" width="560" height="92" aria-label="实时音频频谱可视化"></canvas>
+            </div>
+
+            <div class="eq-rack">
+              <div class="chip-row chip-row-compact" id="eq-preset-chips">
+                <button class="chip is-active" type="button" data-eq="flat" data-i18n="stage.eqFlat">平坦</button>
+                <button class="chip" type="button" data-eq="vocal" data-i18n="stage.eqVocal">人声</button>
+                <button class="chip" type="button" data-eq="bass" data-i18n="stage.eqBass">低音增强</button>
+                <button class="chip" type="button" data-eq="classical" data-i18n="stage.eqClassical">古典</button>
+                <button class="chip" type="button" data-eq="jazz" data-i18n="stage.eqJazz">爵士</button>
+                <button class="chip" type="button" data-eq="rock" data-i18n="stage.eqRock">摇滚</button>
+              </div>
+              <div class="eq-bars" id="eq-bars" aria-label="10段均衡器滑块"></div>
+            </div>
+
+            <div class="telemetry-bar">
+              <span class="mono-inline" id="hifi-signal-path">Signal Path: FLAC 96kHz/24-bit → 10-Band EQ (0.0 dB headroom) → PCM Output</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 1: Four-Platform Native Architecture Dossier -->
+    <section id="platforms" class="band band-platforms">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="platforms.heading">四端纯原生架构，不拿一套网页壳敷衍任何系统</h2>
+          <p data-i18n="platforms.lead">从 Android 手机、平板与 TV 大屏，到 iOS / iPadOS、macOS 原生桌面与 Windows 10/11，各端均采用平台原生 UI 与音频管线，同时保持播放策略、均衡器曲线、标签引擎与数据格式跨端一致。</p>
+        </div>
+
+        <div class="platform-tabs" role="tablist" aria-label="选择平台查看原生架构规格">
+          <button class="platform-tab is-active" role="tab" aria-selected="true" type="button" data-platform="android">
+            <strong>Android</strong>
+            <span data-i18n="platforms.tabAndroidSub">手机 · 平板 · TV 大屏</span>
+          </button>
+          <button class="platform-tab" role="tab" aria-selected="false" type="button" data-platform="ios">
+            <strong>iOS / iPadOS</strong>
+            <span data-i18n="platforms.tabIosSub">iPhone · iPad · 小组件</span>
+          </button>
+          <button class="platform-tab" role="tab" aria-selected="false" type="button" data-platform="macos">
+            <strong>macOS</strong>
+            <span data-i18n="platforms.tabMacSub">SwiftUI + AppKit 原生</span>
+          </button>
+          <button class="platform-tab" role="tab" aria-selected="false" type="button" data-platform="windows">
+            <strong>Windows</strong>
+            <span data-i18n="platforms.tabWinSub">.NET 8 + WPF 原生</span>
+          </button>
+        </div>
+
+        <div class="platform-dossier" id="platform-dossier" aria-live="polite">
+          <!-- Populated cleanly from verified code specs by app.js (with static Android fallback for no-JS) -->
+          <div class="dossier-header">
+            <div>
+              <h3 id="dossier-title">Android · 手机 / 平板 / Android TV</h3>
+              <p id="dossier-summary">以 Jetpack Compose + Kotlin 原生构建，兼容 16 KB 页大小对齐，三套视频内核协同并内置端侧语音与画质管线。</p>
+            </div>
+            <span class="dossier-req" id="dossier-req">Android 7.0+ (API 24) · arm64-v8a / armeabi-v7a</span>
+          </div>
+
+          <dl class="dossier-grid" id="dossier-grid">
+            <div>
+              <dt data-i18n="platforms.specEngines">视频播放引擎</dt>
+              <dd id="dossier-engines">Media3 / ExoPlayer 1.11.1 + libVLC 3.7.7 + libmpv 1.0.0（FFmpeg 8.1 / Anime4K 4.0.1），支持杜比视界自适应路由与 Dolby Atmos 直通 / PCM 回退。</dd>
+            </div>
+            <div>
+              <dt data-i18n="platforms.specAudio">音频与高保真管线</dt>
+              <dd id="dossier-audio">支持 MP3/FLAC/ALAC/WAV/APE/WavPack/WMA/DSF/DFF 与 CUE 分轨；10 段参量均衡器、声道平衡、实时频谱、黑胶界面与通知栏/锁屏实时歌词。</dd>
+            </div>
+            <div>
+              <dt data-i18n="platforms.specAi">端侧 AI 与字幕能力</dt>
+              <dd id="dossier-ai">内置 whisper.cpp v1.9.5（CPU + Vulkan / OpenCL GPU）、LiteRT 音频智能推荐，以及可选按需下载的本地 llama.cpp（Hy-MT2-1.8B）离线字幕翻译。</dd>
+            </div>
+            <div>
+              <dt data-i18n="platforms.specEco">系统生态与交互特性</dt>
+              <dd id="dossier-eco">手机/平板/大屏遥控器焦点适配、桌面音乐小组件、Android 11+ 无缝刷新率匹配、系统画中画（Android 8+）、影音/纯音乐双动态图标与 16 KB 对齐。</dd>
+            </div>
+          </dl>
+
+          <p class="dossier-caveat" id="dossier-caveat">
+            兼容性说明：具体硬解格式、HDR / 杜比视界输出、Atmos 直通及 GPU 增强表现因芯片、系统版本与片源而异。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Cinema Playback & Dolby Vision Pipeline -->
+    <section id="cinema" class="band band-cinema">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="cinema.heading">先读懂片源与屏幕，再决定由谁来解码</h2>
+          <p data-i18n="cinema.lead">不同封装、色彩空间与字幕特效没有万金油。无极播放器在播放前探测容器 Profile、设备解码器与显示能力，自动分流至最合适的内核，结束后恢复你的默认偏好。</p>
+        </div>
+
+        <div class="dolby-panel">
+          <div class="dolby-narrative">
+            <h3 data-i18n="cinema.dolbyTitle">杜比视界三路自适应，普通屏幕也不偏色</h3>
+            <p data-i18n="cinema.dolbyDesc">面对 Profile 5 / Profile 7 等杜比视界片源，设备原生支持时优先走系统原生杜比路径；在普通 SDR 屏幕上则自动切入 libmpv，配合 libdovi 解析动态元数据并映射至 BT.709 / SDR，尽力避免偏绿、发灰或高光过曝。</p>
+            <div class="route-flow" aria-label="杜比视界播放路由">
+              <span data-i18n="cinema.routeProbe">片源与显示探测</span>
+              <span class="route-sep" aria-hidden="true">›</span>
+              <span class="route-node-accent" data-i18n="cinema.routeNative">原生 Dolby Vision</span>
+              <span class="route-or" data-i18n="cinema.routeOr">或</span>
+              <span class="route-node-cyan" data-i18n="cinema.routeSdr">MPV · BT.709 SDR 映射</span>
+              <span class="route-or" data-i18n="cinema.routeOr">或</span>
+              <span data-i18n="cinema.routeBase">兼容基础层回退</span>
+            </div>
+            <p class="caveat-inline" data-i18n="cinema.dolbyCaveat">
+              边界说明：SDR 色彩映射旨在提供可观看且色彩正常的画面，不等同于原生杜比显示效果；Profile 7 当前按 BL + RPU 映射，不重建 FEL 增强层；部分非后向兼容的 Profile 10 AV1 变体仍可能受设备解码器限制。
+            </p>
+          </div>
+
+          <div class="engine-stack">
+            <div class="engine-row">
+              <strong>Media3 / AVPlayer / Media Foundation</strong>
+              <p data-i18n="cinema.eng1">系统原生硬解通路、原生杜比视界、画中画（PiP）、AirPlay 与更低功耗的日常观影表现。</p>
+            </div>
+            <div class="engine-row">
+              <strong>libVLC</strong>
+              <p data-i18n="cinema.eng2">覆盖多样老旧封装、复杂网络流与原生章节/字幕兼容路径（Android、iOS 与 Windows 端提供）。</p>
+            </div>
+            <div class="engine-row">
+              <strong>libmpv + libplacebo + Anime4K 4.0.1</strong>
+              <p data-i18n="cinema.eng3">杜比动态元数据映射、HDR 色调映射、GPU 实时画质增强（锐化 / 极清去色带 / Anime4K）与完整 ASS 特效排版。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="spec-columns">
+          <article class="spec-item">
+            <h3 data-i18n="cinema.f1.title">统一 6 模式画面比例与隔离渲染</h3>
+            <p data-i18n="cinema.f1.desc">四端一致提供「适应屏幕、原始尺寸、铺满屏幕、裁剪填充、16:9、4:3」六种画面比例，控制栏与视频层重组隔离，调节画面不抖动、不卡顿。</p>
+          </article>
+          <article class="spec-item">
+            <h3 data-i18n="cinema.f2.title">智能画质降级与播放优先调度</h3>
+            <p data-i18n="cinema.f2.desc">智能增强档综合实际画面尺寸、帧率与设备负载自动选档，持续掉帧时平滑降档；视频播放期间自动暂停后台高负载任务，优先保证流畅与音画同步。</p>
+          </article>
+          <article class="spec-item">
+            <h3 data-i18n="cinema.f3.title">刷新率节奏匹配与关键帧拖动预览</h3>
+            <p data-i18n="cinema.f3.desc">支持 Android 无缝刷新率请求与 Apple ProMotion 120Hz 整数倍节奏匹配（如 24fps 5:5）；拖动进度条上滑可降敏精调，并支持实时关键帧缩略图预览。</p>
+          </article>
+          <article class="spec-item">
+            <h3 data-i18n="cinema.f4.title">影迷工具箱与剧集海报墙</h3>
+            <p data-i18n="cinema.f4.desc">A–B 片段循环、位置书签、精确跳转、MKV/MP4 章节导航与片头片尾跳过、独立音画与主副字幕校时（音频 ±5 秒 / 字幕 ±10 分钟）、按视频记忆音轨与倍速、TMDB/Kodi NFO 刮削与剧集自动聚合。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Hi-Fi Music & Cross-Platform Tag Studio -->
+    <section id="music" class="band band-music">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="music.heading">把收藏的每一张无损专辑，整理得清清楚楚</h2>
+          <p data-i18n="music.lead">不止于顺带听歌。无极播放器拥有独立的无损音乐资料库、不重复洗牌与预缓存队列、10 段参量均衡器、双模式专属应用图标，以及覆盖四端的原生音频标签清洗与写回引擎。</p>
+        </div>
+
+        <div class="music-spread">
+          <div class="music-pillars">
+            <div class="pillar-block">
+              <h3 data-i18n="music.p1.title">9 大可排序模块、不重复洗牌与预缓存</h3>
+              <p data-i18n="music.p1.desc">涵盖推荐、所有歌曲、歌单、专辑、艺术家、流派、文件夹、我喜欢与最近播放，可在设置中自由调整模块标签顺序；进入文件夹可一键递归播放全部子目录。采用洗牌袋算法（Shuffle Bag），单轮绝不回到已听或跳过曲目，新一轮开头也避开刚听过的歌曲；播放中自动预缓存接下来 3 首音频及封面歌词。</p>
+            </div>
+            <div class="pillar-block">
+              <h3 data-i18n="music.p2.title">全格式无损解码与 10 段参量均衡器</h3>
+              <p data-i18n="music.p2.desc">原生支持 FLAC / ALAC / WAV / MP3 / AAC / OPUS / OGG，并通过独立解码或无头 libmpv 覆盖 APE / WavPack / WMA / TAK / TTA / DSD（DSF / DFF）与整轨 CUE 分轨。提供 31Hz–16kHz 10 段参量均衡器、±6 dB 前级增益、防削波自动衰减、左右声道平衡、9 种实时 FFT 频谱与黑胶 / 3D 唱机皮肤。</p>
+            </div>
+            <div class="pillar-block">
+              <h3 data-i18n="music.p3.title">全域实时歌词与双模式动态图标</h3>
+              <p data-i18n="music.p3.desc">支持本地与自定义歌词/封面 API（兼容音流规范，含鉴权、JSON 多候选切换、手动编辑与内嵌「【翻译】」双语解析、单曲偏移记忆），在通知栏、锁屏、macOS 菜单栏、Windows 标题栏与迷你播放栏同步显示实时歌词。提供 1–5 星评分、重复曲目检测、长音频过滤，并可在「影音模式」与「纯音乐模式」动态切换专属应用图标。</p>
+            </div>
+          </div>
+
+          <!-- Interactive Tag Correction & Write-Back Showcase -->
+          <div class="tag-studio">
+            <div class="tag-studio-head">
+              <div>
+                <h3 data-i18n="music.tagTitle">四端自研音频标签引擎</h3>
+                <p data-i18n="music.tagSub">Android / iOS / macOS / Windows 均内置 ID3v2、APEv2、FLAC 与 MP4 ilst 编解码器</p>
+              </div>
+              <div class="dual-icon-showcase">
+                <figure>
+                  <img src="images/logo.png" width="46" height="46" alt="影音主图标" />
+                  <figcaption data-i18n="music.iconVideo">影音模式</figcaption>
+                </figure>
+                <figure>
+                  <img src="images/logo-music.png" width="46" height="46" alt="纯音乐图标" />
+                  <figcaption data-i18n="music.iconMusic">纯音乐模式</figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div class="tag-mode-tabs" role="tablist" aria-label="标签修正演示模式">
+              <button class="chip is-active" type="button" data-tag-demo="clean" data-i18n="music.tagTab1">读取清洗</button>
+              <button class="chip" type="button" data-tag-demo="writeback" data-i18n="music.tagTab2">安全写回文件</button>
+              <button class="chip" type="button" data-tag-demo="match" data-i18n="music.tagTab3">体检与在线补全</button>
+            </div>
+
+            <div class="tag-diff-card" id="tag-diff-card">
+              <div class="tag-row tag-before">
+                <span class="tag-badge" id="tag-before-label">原始损坏标签</span>
+                <code id="tag-before-code">03 - ???????? [MV] (GBK mojibake) · Unknown Artist</code>
+              </div>
+              <div class="tag-row tag-after">
+                <span class="tag-badge tag-badge-ok" id="tag-after-label">清洗识别结果</span>
+                <code id="tag-after-code">海港夜曲 · 晴日乐队 · 《夜港回响》(2024) · Track 03</code>
+              </div>
+              <p class="tag-detail-note" id="tag-detail-note">
+                仅改善曲库显示，不改动原文件；自动修复乱码、问号损坏标题、序号前缀与 MV 后缀，避免客串歌手拆分同一张专辑。
+              </p>
+            </div>
+
+            <ul class="tag-guarantees">
+              <li data-i18n="music.tagG1">支持单曲或整张专辑批量修正，应用内修正随时可撤销或一键恢复文件原样。</li>
+              <li data-i18n="music.tagG2">主动写回 MP3 / FLAC / M4A / ALAC 时只改元数据、不动音频帧，写入前自动备份（本机保留 7 天）并记录事务日志。</li>
+              <li data-i18n="music.tagG3">「在线匹配」默认关闭；经知情开启后仅发送标题、歌手、专辑与时长至 iTunes / LRCLIB / MusicBrainz 或自定义接口，永不上传音频文件。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Sequential AI Subtitle Pipeline (Genuine sequence -> numbered 01-04) -->
+    <section id="subtitles" class="band band-subtitles">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="sub.heading">找不到字幕时，从同目录到端侧语音一气呵成</h2>
+          <p data-i18n="sub.lead">内置全自动字幕助手按优先级依次编排已有字幕、在线检索、设备端 Whisper 离线转写与 AI 双语校对，并配合主副双语防遮挡与逐句复读学习模式。</p>
+        </div>
+
+        <ol class="pipeline-rail">
+          <li class="pipeline-step">
+            <span class="step-index">01</span>
+            <h3 data-i18n="sub.s1.title">同目录探测 &amp; 容器提取</h3>
+            <p data-i18n="sub.s1.desc">优先加载本地及 WebDAV / SMB 远程同目录外挂字幕（SRT / ASS / SSA / WebVTT / TTML），并支持直接从 MKV / MP4 提取内嵌文字轨，保留原生 ASS 排版与 PGS 图形字幕。</p>
+          </li>
+          <li class="pipeline-step">
+            <span class="step-index">02</span>
+            <h3 data-i18n="sub.s2.title">OpenSubtitles / ASSRT 检索</h3>
+            <p data-i18n="sub.s2.desc">自行配置 API Key 或 Token 后可按语言、年份与季集搜索，支持可选文件指纹匹配、ASSRT ZIP 解压提取、按视频持久化保存与导出 SRT。</p>
+          </li>
+          <li class="pipeline-step">
+            <span class="step-index">03</span>
+            <h3 data-i18n="sub.s3.title">端侧 Whisper 离线识别</h3>
+            <p data-i18n="sub.s3.desc">按需下载 SHA-256 校验模型，利用 Android Vulkan/OpenCL、Apple Metal/CoreML 或 Windows whisper.dll 本地提取 16kHz 音频转写；支持前三分钟试跑、指定片段重识别与边播边转写实时字幕。</p>
+          </li>
+          <li class="pipeline-step">
+            <span class="step-index">04</span>
+            <h3 data-i18n="sub.s4.title">AI 校对翻译 &amp; 外语学习</h3>
+            <p data-i18n="sub.s4.desc">对接 OpenAI 兼容服务或系统端侧翻译生成双语字幕；提供主副字幕独立垂直位置与字号调节，开启外语学习模式后支持上一句、复读本句、下一句与盲听隐藏字幕。</p>
+          </li>
+        </ol>
+
+        <div class="privacy-callout">
+          <strong data-i18n="sub.privacyTitle">数据边界与硬件提示</strong>
+          <p data-i18n="sub.privacyText">本地语音识别与音频提取均在设备端完成，绝不上传音视频文件。启用在线字幕搜索或远程 AI 翻译/校对时，仅向你自行配置的服务发送查询词、可选指纹或待处理字幕文本。识别速度与准确率取决于所选模型、GPU 算力与人声清晰度。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: NAS, Private Cloud & Wi-Fi Transfer -->
+    <section id="sources" class="band band-sources">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="sources.heading">本地目录、家庭 NAS 与私有云，全线直连</h2>
+          <p data-i18n="sources.lead">无需迁移已有片库和曲库，直接接入家庭局域网存储与主流私有云服务；所有凭据在系统安全存储中加密保存，默认优先 HTTPS 与安全重定向策略。</p>
+        </div>
+
+        <div class="source-topology">
+          <article class="source-node">
+            <span class="mono-tag">SMB2 / SMB3</span>
+            <h3 data-i18n="sources.n1.title">原生 SMB / NAS 局域网直连</h3>
+            <p data-i18n="sources.n1.desc">支持自定义端口、Bonjour / mDNS 局域网自动发现、本地回环 Range 代理流畅拖放，以及将 NAS 视频离线复制到本机观看。</p>
+          </article>
+          <article class="source-node">
+            <span class="mono-tag">WebDAV · .strm</span>
+            <h3 data-i18n="sources.n2.title">WebDAV 与 .strm 直链解析</h3>
+            <p data-i18n="sources.n2.desc">完整支持 PROPFIND 目录浏览、`.strm` 直链解析、远程同目录外挂字幕自动发现与防跨源凭据泄漏重定向校验。</p>
+          </article>
+          <article class="source-node">
+            <span class="mono-tag">Synology DSM</span>
+            <h3 data-i18n="sources.n3.title">群晖 Audio Station 深度适配</h3>
+            <p data-i18n="sources.n3.desc">支持 15 万级大曲库分页同步与离线快照秒开、单曲原音频下载、主副双线路内网优先自动切换与加密会话复用。</p>
+          </article>
+          <article class="source-node">
+            <span class="mono-tag">Emby · Jellyfin · Plex · Subsonic</span>
+            <h3 data-i18n="sources.n4.title">私有云媒体服务器与备用线路</h3>
+            <p data-i18n="sources.n4.desc">接入 Emby、Jellyfin、Subsonic / Navidrome 与 Plex 音乐分区及专辑浏览，支持多线路容灾自动切换与本地+云端混合搜索。</p>
+          </article>
+          <article class="source-node source-node-wide">
+            <span class="mono-tag mono-tag-warm">LAN HTTP · 128-bit Token · QR Sync</span>
+            <h3 data-i18n="sources.n5.title">四端统一 Wi-Fi 快传 &amp; 二维码跨设备配置迁移</h3>
+            <p data-i18n="sources.n5.desc">Android、iOS、macOS 与 Windows 四端均内置浏览器拖拽 Wi-Fi 快传服务：每次启动生成 128 位随机访问令牌与二维码，支持端口冲突自动回退、空闲超时与大小限制，传完自动刷新媒体库。同时支持通过二维码或同步码在多台设备间快速迁移设置。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: Real App Screenshots Gallery -->
+    <section id="gallery" class="band band-gallery">
+      <div class="wrap">
+        <div class="section-head section-head-split">
+          <div>
+            <h2 data-i18n="gallery.heading">真实运行界面一览</h2>
+            <p data-i18n="gallery.lead">以下均为项目真实开发版应用界面截图（演示片源与音频为项目自制测试素材），点击任意图片可放大查看细节。</p>
+          </div>
+          <div class="chip-row" id="gallery-filter" role="tablist" aria-label="按类别筛选截图">
+            <button class="chip is-active" type="button" data-filter="all" data-i18n="gallery.fAll">全部</button>
+            <button class="chip" type="button" data-filter="video" data-i18n="gallery.fVideo">视频与画质</button>
+            <button class="chip" type="button" data-filter="subtitle" data-i18n="gallery.fSub">字幕设置</button>
+            <button class="chip" type="button" data-filter="music" data-i18n="gallery.fMusic">音乐与黑胶</button>
+            <button class="chip" type="button" data-filter="source" data-i18n="gallery.fSource">数据源与 AI</button>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid">
+          <figure class="shot-card shot-wide" data-category="subtitle">
+            <button class="shot-trigger" type="button" data-full="images/subtitle-display.webp" data-caption="平板字幕显示设置 · 支持主副双语独立位置、字号与保留片源样式">
+              <img src="images/subtitle-display.webp" width="3000" height="2120" loading="lazy" decoding="async" alt="无极播放器平板字幕显示设置界面，可调整主副字幕垂直位置、字号与保留片源样式" />
+            </button>
+            <figcaption data-i18n="gallery.c1">平板字幕显示设置 · 主副双语位置与保留片源样式</figcaption>
+          </figure>
+
+          <figure class="shot-card shot-wide" data-category="video">
+            <button class="shot-trigger" type="button" data-full="images/tablet-player.webp" data-caption="平板横屏播放界面 · 队列连播、引擎标识、字幕与电量时间控制栏">
+              <img src="images/tablet-player.webp" width="3000" height="2120" loading="lazy" decoding="async" alt="无极播放器平板横屏视频播放界面，展示播放队列、画质与引擎切换栏" />
+            </button>
+            <figcaption data-i18n="gallery.c2">平板横屏连播界面 · 队列、画质与引擎控制栏</figcaption>
+          </figure>
+
+          <figure class="shot-card shot-phone" data-category="music">
+            <button class="shot-trigger" type="button" data-full="images/music-player.webp" data-caption="音乐播放页 · 黑胶唱片视觉、实时频谱、队列与歌词切换">
+              <img src="images/music-player.webp" width="1080" height="2400" loading="lazy" decoding="async" alt="无极播放器音乐播放页，展示黑胶唱片、实时音频频谱与队列歌词切换" />
+            </button>
+            <figcaption data-i18n="gallery.c3">黑胶音乐播放页 · 实时频谱与歌词队列</figcaption>
+          </figure>
+
+          <figure class="shot-card shot-phone" data-category="video">
+            <button class="shot-trigger" type="button" data-full="images/quality.webp" data-caption="实时画质增强菜单 · 智能增强、锐化、动漫增强、极清与 Anime4K 档位">
+              <img src="images/quality.webp" width="1080" height="2400" loading="lazy" decoding="async" alt="无极播放器画质增强菜单，包含智能增强、锐化、极清与 Anime4K 选项" />
+            </button>
+            <figcaption data-i18n="gallery.c4">实时画质增强 · 智能档与 Anime4K 档位</figcaption>
+          </figure>
+
+          <figure class="shot-card shot-phone" data-category="video">
+            <button class="shot-trigger" type="button" data-full="images/video-library.webp" data-caption="本地视频库 · 支持文件夹、列表、缩略图与海报墙多视图切换及筛选">
+              <img src="images/video-library.webp" width="1080" height="2400" loading="lazy" decoding="async" alt="无极播放器本地视频库，支持搜索、筛选及四种浏览视图" />
+            </button>
+            <figcaption data-i18n="gallery.c5">视频库多视图 · 文件夹 / 列表 / 缩略图 / 海报墙</figcaption>
+          </figure>
+
+          <figure class="shot-card shot-phone" data-category="music">
+            <button class="shot-trigger" type="button" data-full="images/music-library.webp" data-caption="音乐混合搜索 · 本地曲库与群晖 Audio Station 联合检索及单曲离线下载">
+              <img src="images/music-library.webp" width="1080" height="2400" loading="lazy" decoding="async" alt="无极播放器音乐搜索界面，支持本地与群晖歌曲联合搜索与单曲下载" />
+            </button>
+            <figcaption data-i18n="gallery.c6">音乐库混合搜索 · 群晖单曲离线下载</figcaption>
+          </figure>
+
+          <figure class="shot-card shot-phone" data-category="source">
+            <button class="shot-trigger" type="button" data-full="images/ai-subtitles.webp" data-caption="AI 与模型配置 · AI 供应商、音频智能模型、Whisper 语音识别与字幕纠正">
+              <img src="images/ai-subtitles.webp" width="1080" height="2400" loading="lazy" decoding="async" alt="无极播放器 AI 与模型设置页，含 Whisper 语音识别与 AI 字幕纠正" />
+            </button>
+            <figcaption data-i18n="gallery.c7">AI 与模型配置 · Whisper 与字幕校对入口</figcaption>
+          </figure>
+
+          <figure class="shot-card shot-phone" data-category="source">
+            <button class="shot-trigger" type="button" data-full="images/data-sources.webp" data-caption="文件与连接 · 分类设置搜索、本地文件夹、SMB/NAS 与群晖 Audio Station">
+              <img src="images/data-sources.webp" width="1080" height="2400" loading="lazy" decoding="async" alt="无极播放器文件与连接设置页，支持本地目录、SMB/NAS 与群晖 Audio Station" />
+            </button>
+            <figcaption data-i18n="gallery.c8">文件与连接 · 6 大分类设置与本地/NAS 源</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: Honest Boundaries, FAQ & Repository Info -->
+    <section id="faq" class="band band-faq">
+      <div class="wrap faq-layout">
+        <div class="faq-column">
+          <h2 data-i18n="faq.heading">使用前，了解这些透明边界</h2>
+          <div class="faq-list">
+            <details open>
+              <summary data-i18n="faq.q1">目前可以从哪里获取正式安装包？</summary>
+              <p data-i18n="faq.a1">项目目前处于持续开发与四端真机验证阶段，尚未公开分发经过验签的正式二进制版本。首个正式签名版本发布后，将通过 GitHub Releases 提供下载并附 SHA-256 校验值；请勿安装来源不明的 Debug 或未签名安装包。</p>
+            </details>
+            <details>
+              <summary data-i18n="faq.q2">无极播放器内置影视或音乐资源吗？使用时必须联网吗？</summary>
+              <p data-i18n="faq.a2">本软件是纯粹的本地与个人私有云媒体管理工具，不内置任何影视或音乐版权内容。本地音视频播放、媒体扫描、标签读写与已下载模型的 Whisper 语音识别均可完全离线运行；仅在访问 NAS/私有云、下载模型或主动开启歌词、封面、在线标签补全与远程 AI 字幕服务时才会按需联网。</p>
+            </details>
+            <details>
+              <summary data-i18n="faq.q3">macOS 和 Windows 版的内核与离线 AI 有什么平台差异？</summary>
+              <p data-i18n="faq.a3">macOS 版以 App Sandbox 为分发基线，内置 AVPlayer、MPVKit（LGPL）与 Whisper.cpp（Metal/CoreML），不捆绑也不从包外加载 libVLC 或 llama.cpp（开箱离线翻译依赖 macOS 15+ 系统能力）。Windows 版内置 Media Foundation、LibVLC 与 NAudio，放置官方 libmpv-2.dll 与 whisper.dll（v1.9.5 及以上）后可解锁全格式 mpv 硬解、Anime4K 与离线 Whisper 语音转写。</p>
+            </details>
+            <details>
+              <summary data-i18n="faq.q4">所有设备都能开启最高档画质增强或杜比视界直通吗？</summary>
+              <p data-i18n="faq.a4">不会强行承诺所有硬件组合一致。解码规格、HDR / 杜比视界原生显示、Dolby Atmos 直通、刷新率切换与 Anime4K / 极清 Shader 的帧率表现高度依赖芯片、GPU、系统策略与片源本身；遇到高负载掉帧或硬件不支持时，播放器会按策略自动降档或平滑回退。</p>
+            </details>
+            <details>
+              <summary data-i18n="faq.q5">标签修正会破坏我的无损音乐原文件吗？</summary>
+              <p data-i18n="faq.a5">默认情况下，标签自动清洗与手动修正均保存在应用内部，不改动原始音频文件。仅当你主动选择「写入文件」时，才会对 MP3、FLAC、M4A / ALAC 写回元数据，写入过程只修改标签区块、不动音频帧，并先创建 7 天本机备份与事务日志，写入失败或中断可自动恢复。</p>
+            </details>
+          </div>
+        </div>
+
+        <aside class="repo-card">
+          <img class="repo-banner" src="images/feature-banner.png" width="1024" height="500" loading="lazy" alt="无极播放器品牌横幅" />
+          <div class="repo-card-body">
+            <h3 data-i18n="repo.title">关注无极播放器项目动态</h3>
+            <p data-i18n="repo.desc">在 GitHub 仓库查看最新多端进展、中文/英文完整说明文档，以及后续正式签名版本的发布记录与校验清单。</p>
+            <div class="repo-actions">
+              <a class="btn btn-primary" href="https://github.com/smxj1314/wuji-player" target="_blank" rel="noopener" data-i18n="repo.btnRepo">前往 smxj1314/wuji-player</a>
+              <a class="btn btn-secondary" href="https://github.com/smxj1314/wuji-player/releases" target="_blank" rel="noopener" data-i18n="repo.btnReleases">查看 Releases</a>
+            </div>
+            <p class="repo-meta-line" data-i18n="repo.meta">四端协同：Android 7.0+ · iOS 17.0+ · macOS 14.0+ · Windows 10/11</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-shell">
+      <div class="footer-brand">
+        <img src="images/logo.png" width="28" height="28" alt="" />
+        <span data-i18n="footer.copy">无极播放器（WujiPlayer）· 四端纯原生本地影音与高保真音乐播放器</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/smxj1314/wuji-player" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/smxj1314/wuji-player/blob/main/README.md" target="_blank" rel="noopener" data-i18n="footer.readmeZh">中文文档</a>
+        <a href="https://github.com/smxj1314/wuji-player/blob/main/README_EN.md" target="_blank" rel="noopener">English README</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="shot-lightbox" aria-labelledby="lightbox-caption">
+    <div class="lightbox-bar">
+      <p id="lightbox-caption"></p>
+      <div class="lightbox-actions">
+        <a id="lightbox-raw" href="#" target="_blank" rel="noopener" data-i18n="lightbox.openRaw">打开原图</a>
+        <button id="lightbox-close" type="button" aria-label="关闭大图预览">✕</button>
+      </div>
+    </div>
+    <div class="lightbox-stage">
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
